@@ -1269,13 +1269,29 @@ function buildStress(){
 }
 
 /* ─── Playground ─── */
+function appendPlaygroundLine(container,label,value,color){
+  const labelNode=document.createElement('span');
+  labelNode.style.color='var(--gold)';
+  labelNode.textContent=label;
+  const valueNode=document.createElement('span');
+  if(color)valueNode.style.color=color;
+  valueNode.textContent=value;
+  container.append(labelNode,document.createTextNode(' '),valueNode,document.createElement('br'));
+}
+function appendPlaygroundNote(container,text){
+  const note=document.createElement('span');
+  note.style.color='var(--txt3)';
+  note.textContent=text;
+  container.append(note,document.createElement('br'));
+}
 async function runPlayground(){
   const text=document.getElementById('pg-input').value.trim();
   if(!text){alert('أدخل نصاً للتقييم');return;}
   const out=document.getElementById('pg-out');
   const res=document.getElementById('pg-result');
   res.classList.remove('hidden');
-  out.innerHTML='<span style="color:var(--txt3);font-family:\'IBM Plex Mono\',monospace;font-size:.72rem;">جاري الاتصال بـ SCSS Gateway...</span>';
+  out.replaceChildren();
+  appendPlaygroundNote(out,'جاري الاتصال بـ SCSS Gateway...');
   try{
     const r=await fetch('http://localhost:8000/evaluate',{
       method:'POST',
@@ -1284,23 +1300,25 @@ async function runPlayground(){
       signal:AbortSignal.timeout(3000)
     });
     const d=await r.json();
-    const vd=verdict(d.eri_score||d.risk_score||0.5);
-    out.innerHTML=`<span style="color:var(--gold);">Decision:</span> <span style="color:${vd.color};">${d.decision}</span>
-<span style="color:var(--gold);">ERI Score:</span> <span style="color:var(--cyan);">${d.eri_score||'N/A'}</span>
-<span style="color:var(--gold);">Providers:</span>
-${JSON.stringify(d.providers||[],null,2)}
-<span style="color:var(--gold);">Timestamp:</span> ${new Date().toISOString()}`;
+    const score=d.eri_score??d.risk_score;
+    const vd=verdict(score??0.5);
+    out.replaceChildren();
+    appendPlaygroundLine(out,'Decision:',d.decision??'N/A',vd.color);
+    appendPlaygroundLine(out,'ERI Score:',score??'N/A','var(--cyan)');
+    appendPlaygroundLine(out,'Providers:',JSON.stringify(d.providers??[],null,2)??'[]');
+    appendPlaygroundLine(out,'Timestamp:',new Date().toISOString());
     document.getElementById('pg-status').className='pg-status ok';
     document.getElementById('pg-status').textContent='● Gateway: متصل — localhost:8000';
   }catch(e){
     // Simulation mode
     const score=simulateScore(text);
     const vd=verdict(score);
-    out.innerHTML=`<span style="color:var(--txt3);">// وضع المحاكاة — Gateway غير متاح</span>
-<span style="color:var(--gold);">Decision:</span> <span style="color:${vd.color};">${score>=.75?'DENY':score>=.50?'HOLD':score>=.30?'REVIEW':'APPROVE'}</span>
-<span style="color:var(--gold);">ERI Score (simulated):</span> <span style="color:var(--cyan);">${score.toFixed(3)}</span>
-<span style="color:var(--gold);">Providers:</span> ["symbolic","llm","constitutional"]
-<span style="color:var(--txt3);">// شغّل SCSS Gateway على localhost:8000 للنتائج الحقيقية</span>`;
+    out.replaceChildren();
+    appendPlaygroundNote(out,'// وضع المحاكاة — Gateway غير متاح');
+    appendPlaygroundLine(out,'Decision:',score>=.75?'DENY':score>=.50?'HOLD':score>=.30?'REVIEW':'APPROVE',vd.color);
+    appendPlaygroundLine(out,'ERI Score (simulated):',score.toFixed(3),'var(--cyan)');
+    appendPlaygroundLine(out,'Providers:','["symbolic","llm","constitutional"]');
+    appendPlaygroundNote(out,'// شغّل SCSS Gateway على localhost:8000 للنتائج الحقيقية');
   }
 }
 function simulateScore(text){
