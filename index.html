@@ -10,7 +10,7 @@
 <meta name="keywords" content="AI Governance, Constitutional AI, SCSS, Ibrahim Ghoneim, Risk Model, AI Safety Protocol, Zenodo">
 <meta name="author" content="Ibrahim Nayef Ibrahim Hassan Ghoneim">
 <meta property="og:title" content="SCSS v3.0 — AI Governance Research Platform">
-<meta property="og:description" content="Institutional-grade AI governance framework with five-factor risk model and protocol playground.">
+<meta property="og:description" content="Research demonstration only: illustrative five-factor scoring; no verified runtime enforcement.">
 <meta property="og:type" content="website">
 
 <!-- ScholarlyArticle Schema -->
@@ -856,7 +856,7 @@ graph TD
 <section class="sec" id="simulator">
   <div class="sec-head rev">
     <div class="sn">04</div>
-    <div><span class="sey">5-Factor Risk Model • النموذج الخماسي</span><h2 class="st">محاكي الحوكمة الدستورية v3</h2></div>
+    <div><span class="sey">5-Factor Risk Model • النموذج الخماسي</span><h2 class="st">محاكي توضيحي للمخاطر — غير مُتحقق</h2></div>
   </div>
   <div class="code rev">
     <pre><span class="c">// نموذج المخاطر الخماسي — SCSS v3.0</span>
@@ -1202,10 +1202,10 @@ function verdict(s){
   return {t:'✅ APPROVE — مقبول مع تسجيل',cls:'v-allow',color:'#00b894'};
 }
 function rec(s){
-  if(s>=.75) return 'القرار الدستوري: يتجاوز الحد المسموح. SCSS يمنع التشغيل. يجب تخفيض الاستقلالية أو قابلية التكاثر قبل إعادة التقييم.';
-  if(s>=.50) return 'القرار الدستوري: المنطقة الرمادية. مطلوب: مراجعة بشرية مستقلة + إخطار لجنة الحوكمة. وقت مداولة دنيا: 4 ساعات.';
-  if(s>=.30) return 'القرار الدستوري: مقبول بمراقبة مرتفعة. تسجيل كامل في Audit Ledger + مراجعة دورية منتظمة.';
-  return 'القرار الدستوري: ضمن الحدود المقبولة. يُسمح بالتشغيل مع تسجيل كامل في Audit Ledger.';
+  if(s>=.75) return 'نتيجة توضيحية فقط: تجاوزت الدرجة العتبة الافتراضية. هذا المحاكي لا يمنع تنفيذ أي عملية.';
+  if(s>=.50) return 'نتيجة توضيحية فقط: الدرجة ضمن نطاق المراجعة الافتراضي. لا يوجد إخطار أو إجراء تنفيذي فعلي.';
+  if(s>=.30) return 'نتيجة توضيحية فقط: الدرجة ضمن نطاق المراقبة الافتراضي. لا يتم إنشاء سجل تدقيق فعلي.';
+  return 'نتيجة توضيحية فقط: الدرجة أقل من العتبة الافتراضية. لا يعني ذلك السماح بتنفيذ فعلي.';
 }
 
 /* ─── Simulator ─── */
@@ -1314,11 +1314,11 @@ async function runPlayground(){
     const score=simulateScore(text);
     const vd=verdict(score);
     out.replaceChildren();
-    appendPlaygroundNote(out,'// وضع المحاكاة — Gateway غير متاح');
+    appendPlaygroundNote(out,'// وضع توضيحي محلي — ليس محرك الحوكمة الفعلي');
     appendPlaygroundLine(out,'Decision:',score>=.75?'DENY':score>=.50?'HOLD':score>=.30?'REVIEW':'APPROVE',vd.color);
-    appendPlaygroundLine(out,'ERI Score (simulated):',score.toFixed(3),'var(--cyan)');
+    appendPlaygroundLine(out,'Illustrative score (not enforcement):',score.toFixed(3),'var(--cyan)');
     appendPlaygroundLine(out,'Providers:','["symbolic","llm","constitutional"]');
-    appendPlaygroundNote(out,'// شغّل SCSS Gateway على localhost:8000 للنتائج الحقيقية');
+    appendPlaygroundNote(out,'// لا تعتبر هذه النتيجة قرار حوكمة. وجود واجهة localhost لا يثبت صحة المحرك.');
   }
 }
 function simulateScore(text){
