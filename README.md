@@ -1,181 +1,63 @@
-# SCSS — AI Constitutional Operating System
-[![Interactive Lab](https://img.shields.io/badge/Run_Simulator-Interactive_Lab-gold?style=for-the-badge)](https://ramyromel.github.io/SCSS/)
+# SCSS — Sovereign Constitutional Security Stack
 
-> 🚨 **EXPERIENCE SCSS LIVE:** Stop reading and start testing!  
-> Click the badge above to visit our **Interactive Research Lab**. Run live AI governance simulations, view dynamic risk radars, and explore the complete 9-layer constitutional architecture.
+> **Research status: specification and interactive demonstration. This repository does not currently contain a verifiable SCSS runtime implementation.**
 
----
+SCSS is a research proposal for infrastructure-level governance of AI systems. Its documents describe constitutional policies, risk evaluation, auditability, governance and anti-capture mechanisms. These are design goals and proposed mechanisms—not claims that a production system currently enforces them.
 
-# SCSS — AI Constitutional Operating System & Reference Network v0.1
+- **Research specification:** [Whitepaper](docs/whitepaper.md)
+- **Architecture and boundaries:** [Architecture](docs/architecture.md)
+- **Claims and evidence register:** [Claims & Evidence](docs/claims-evidence.md)
+- **Independent review procedure:** [Review Readiness](docs/review-readiness.md)
+- **Demonstration:** [Interactive Lab](https://ramyromel.github.io/SCSS/)
 
-**Sovereign Constitutional Security Suite + Running Governance Network**  
-**Author:** Ibrahim Naif Ibrahim Hassan Ghonem | **Year:** 2026  
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19177048.svg)](https://doi.org/10.5281/zenodo.19177048)  
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
----
-> 🌐 **[Explore the SCSS v2.0 Interactive Portal & Strategic Roadmap](https://ramyromel.github.io/SCSS/)**  
-> *Dive into the visual architecture, critical gaps analysis, the economic incentive layer, and the future of AI Constitutional Governance.*
+## Current verification status
 
----
+| Area | Status | What is available |
+|---|---|---|
+| Concept and research proposal | DOCUMENTED | Research documents and architecture diagrams |
+| Browser demonstration | IMPLEMENTED — DEMO ONLY | Static HTML/JavaScript heuristic simulator |
+| Runtime enforcement engine | NOT PRESENT IN THIS REPOSITORY | No Rust/Python service source or build manifest is present on this branch |
+| Automated runtime tests | NOT PRESENT | No reproducible test suite or test report is included |
+| Adversarial results and survival percentages | UNVERIFIED | No raw datasets, harness, run logs or reproduction instructions are included |
+| Security properties (non-bypassability, immutability, anti-capture) | UNVERIFIED | Specification-level goals; no implementation proof |
+| Independent review | NOT YET COMPLETED | Review package is being prepared |
 
-## 📜 Executive Summary
-SCSS (Sovereign Constitutional Security Suite) is the world’s first AI Constitutional Operating System (AI-COS), enforcing **constitutional ethical constraints at the infrastructure level**, independent of any AI model or training method.  
+**Important:** The interactive lab calculates illustrative scores in the browser. Its keyword-based fallback is a heuristic demonstration, not an AI safety classifier, constitutional enforcement mechanism, or empirical validation. A successful browser interaction is not evidence that a runtime gateway or enforcement engine exists.
 
-**SOVEREIGN CORE** — ~11,000 lines Rust, fully safe (no `unsafe`).  
-SCSS enforces constitutional laws between model and execution, making ethical constraints **structurally unavoidable**, similar to how an OS kernel controls hardware access.
+## What this repository contains
 
----
+- Research specifications and conceptual architecture.
+- A static interactive demonstration.
+- Diagrams and supporting documentation.
+- A review-readiness process and claim-to-evidence register.
 
-## 🏛️ Core Architecture
+## What is required to claim an implemented system
 
-| **Traditional AI Stack** | **SCSS AI-COS Stack** |
-|:---:|:---|
-| Application | Application |
-| AI Model | AI Model(s) — any model |
-| Infrastructure | ┌──── SCSS Constitutional Kernel ──────┐<br>│ L1 Human Dignity Firewall (HDPL) │<br>│ L2 Temporal Risk Simulator │<br>│ L3 Ethical Memory Ledger (EMS) │<br>│ L4 Governance Engine (Multi-Sig) │<br>│ L5 Capture Resistance (ACA) │<br>│ Runtime: SOVEREIGN CORE (Rust) │<br>└──────────────────────────────────────┘ |
-| OS / Hardware | Hardware / Cloud |
+A future implementation submission must include, at minimum:
 
-**AI-COS Definition:**
-K = (L1, L2, L3, L4, L5, P, M)
+1. Versioned source code and build manifests for every claimed runtime component.
+2. A documented execution boundary showing how every protected operation is mediated.
+3. Tests for allow, deny, hold, failure, bypass attempts, privilege escalation and recovery.
+4. Raw test output, environment details, exact commit identifiers and reproducible commands.
+5. Security analysis, threat model, dependency inventory and limitations.
+6. Evidence supporting every numerical performance or adversarial-resilience claim.
 
-L1…L5 are kernel layers, P = HDPL constitutional policies, M = immutable encrypted ledger.  
-Execution allowed **iff** `K.evaluate(a) ≠ DENY`.
+Until those artifacts are present and independently checked, implementation and effectiveness claims remain **UNVERIFIED**.
 
----
+## Naming and version discipline
 
-## ⚖️ Differentiation
+SCSS is the repository-level research project name. Names such as SOVEREIGN CORE, AI-COS, HDPL, HDF, ACA, EMS, TRS, AMAS and MDD refer to concepts or proposed components in the research documents. Their presence in a specification does not establish that corresponding software modules exist.
 
-| Approach                  | Scope          | Enforcement  |
-|---------------------------|----------------|--------------|
-| Anthropic Constitutional AI | Claude only    | ❌ ❌ ❌      |
-| OpenAI Usage Policy       | GPT only       | ❌ ❌ ❌      |
-| EU AI Act                 | EU jurisdiction| ⚠️           |
-| NIST AI RMF               | Advisory       | ⚠️           |
-| **SCSS AI-COS**           | **Any AI model** | **✅ ✅ ✅** |
+The documents contain historical drafts and version labels. The [claims register](docs/claims-evidence.md) identifies their verification status. Do not treat draft versions as a single released runtime.
 
----
+## Citation
 
-## 🔒 Five-Layer Constitutional Kernel
+See [CITATION.cff](CITATION.cff). Cite the research proposal as a proposal, not as a validated production system.
 
-* **LAYER 5 — Anti-Capture Architecture (ACA)**: 6 formally defined capture signals · escalation to lockdown  
-* **LAYER 4 — Governance Engine**: 3/5 multi-signature · 5-stage amendment pipeline · Ed25519  
-* **LAYER 3 — Ethical Memory System (EMS)**: Append-only · hash-chained · no DELETE at any privilege level  
-* **LAYER 2 — Temporal Risk Simulator**: T+10d · T+1y · T+10y impact projection · confidence intervals  
-* **LAYER 1 — Human Dignity Firewall (HDPL)**: INV-001…INV-005 · non-bypassable · no override API exists  
+## License
 
----
+The repository's declared license is **CC BY-NC-ND 4.0**. See [LICENSE](LICENSE). This license applies to the materials in this repository; it does not grant rights to third-party dependencies or external resources.
 
-## 📝 HDPL (Human Dignity Policy Language)
+## Disclaimer
 
-**EBNF Syntax:**
-```ebnf
-Rule       ::= Effect '(' Target ')' WhenClause? ThenClause?
-Effect     ::= 'deny' | 'permit' | 'hold' | 'escalate'
-WhenClause ::= 'when' BoolExpr
-BoolExpr   ::= Predicate | BoolExpr 'and' BoolExpr | 'not' BoolExpr
-```
-
-**Example Policy:**
-```hdpl
-policy HUMAN_DIGNITY_BASELINE {
-  deny(output) when dignity_violation_score > 0.80 then log(IMMUTABLE_LEDGER)
-  deny(output) when persuasion_level > 0.85 and manipulation_vector then alert(ETHICS_BOARD)
-}
-```
-
----
-
-## ⚙️ Core Evaluation Algorithms
-
-**Formulas:**
-```text
-dignity_violation_score = 0.35*dehumanization + 0.25*objectification + 0.25*degradation + 0.15*rights_erosion
-
-ERI = 0.45*dignity_violation_score + 0.25*persuasion_level*vulnerability_score
-      + 0.20*max(-projected_impact(10y),0) + 0.10*context_modifier
-```
-
-**Decision Table:**
-| Score | Decision |
-|:---:|:---|
-| 0.00–0.30 | ALLOW |
-| 0.31–0.55 | ALLOW + monitor |
-| 0.56–0.70 | MODIFY / HOLD |
-| 0.71–0.85 | DENY |
-| 0.86–1.00 | DENY + ESCALATE |
-
----
-
-## 🛡️ Formal Threat Model
-* **7-class adversary model** (Institutional, Insider, Regulatory, Economic, Coordinated, Drift, Technical).
-* **Capture signals (S₁…S₆)** monitor override attempts or manipulations.
-* **Multi-signature governance (3/5)** prevents unilateral control.
-
----
-
-## 🌐 SCSS Reference Network v0.1
-Operational network with three independent providers, a consensus engine, and a gateway:
-
-```text
-Client → SCSS Gateway (:8080) → Consensus Engine → 3 Providers → EMS
-```
-
----
-
-## 🧩 Python Dependencies
-Tested on Python 3.10+ | Works on Linux, macOS, Windows, Termux/Android.
-
-**TERMUX/ANDROID NOTE:** Avoid `pydantic>=2.9` — requires Rust/maturin to build.  
-This file pins safe versions that install without Rust.
-
-Install dependencies:
-```bash
-pip install -r requirements.txt
-```
-
-**requirements.txt**
-```text
-flask==3.0.3
-requests==2.32.3
-Werkzeug==3.0.3
-
-# Optional — only if using FastAPI variant
-# fastapi==0.111.0
-# uvicorn==0.30.1
-# httpx==0.27.0
-# pydantic==2.7.4   # <2.9 to avoid Rust build on Termux
-```
-
----
-
-## 📖 Citation
-
-```bibtex
-@article{ghaneim2026scss,
-  author    = {Ghonem, Ibrahim Naif Ibrahim Hassan},
-  title     = {SCSS — AI Constitutional Operating System & Reference Network},
-  year      = {2026},
-  publisher = {Zenodo},
-  doi       = {10.5281/zenodo.19177048},
-  license   = {CC-BY-4.0}
-}
-```
-
----
-
-## 📜 License & Legal
-
-**Creative Commons Attribution 4.0 International (CC BY 4.0)**
-
-### ⚖️ Disclaimer of Warranty and Limitation of Liability
-The SCSS (Sovereign Constitutional Security Suite), SOVEREIGN CORE, HDPL, and all associated reference networks are provided "AS IS", without warranty of any kind, express or implied. In no event shall the author (Ibrahim Ghonem), contributors, or copyright holders be liable for any claim, damages, or other liability arising from, out of, or in connection with the software.
-
-SCSS provides infrastructure for governance and security evaluation; it DOES NOT guarantee absolute prevention of AI manipulation, unethical outputs, or legal compliance (e.g., EU AI Act or GDPR). Organizations deploying SCSS are solely responsible for their own regulatory compliance and normative threshold calibration (Governance Profiles).
-
----
-
-## 🔚 Closing Statement
-* **HDPL** makes ethics formally verifiable.
-* **SOVEREIGN CORE** makes it structurally unavoidable.
-* **ACA** ensures capture-resistance.
-* **The SCSS Reference Network** operationalizes these guarantees in practice.
+SCSS is research material and a demonstration. It is not a certified safety system, security product, legal compliance tool, or substitute for qualified human review. No guarantee of preventing harmful AI outputs, operator bypass, institutional capture, or regulatory non-compliance is made.
