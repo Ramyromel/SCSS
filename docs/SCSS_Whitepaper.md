@@ -1,7 +1,8 @@
-SOVEREIGN CORE v0.6 – WHITEPAPER
+SOVEREIGN CORE v0.6 – RESEARCH SPECIFICATION (UNVERIFIED IMPLEMENTATION STATUS)
 
-Constitutional Infrastructure for Digital Sovereignty © 2026 Ibrahim Ghonem | Public Domain 🌍
+Constitutional Infrastructure for Digital Sovereignty © 2026 Ibrahim Ghonem
 
+> **Verification notice:** This is a conceptual research document. The current repository does not include the SOVEREIGN CORE runtime source, build manifest, automated test suite, adversarial harness or raw test outputs. Consequently, production-hardening, line-count, test-count and survival-rate statements in this draft are historical assertions that have not been independently verified from this repository. They must not be cited as established implementation results. See [Claims & Evidence](claims-evidence.md).
 
 ---
 
