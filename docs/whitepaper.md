@@ -1,3 +1,7 @@
+> **Verification notice (December 2026):** This document is a research specification/proposal, not a report of a verified production implementation. The current public repository does not include the runtime source tree, build manifest, test suite, adversarial scenario corpus or raw results needed to substantiate implementation and effectiveness claims. Statements about non-bypassability, immutable logging, multi-signature enforcement, test counts and survival rates are therefore **UNVERIFIED** unless separately supported by evidence linked in the [claims register](claims-evidence.md). Formal definitions and proof sketches in this document should be read as proposed specifications, not proofs about deployed software.
+
+---
+
 # AI Constitutional Operating Systems:
 ## Infrastructure-Level Governance for Artificial Intelligence
 
