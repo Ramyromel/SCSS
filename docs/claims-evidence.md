@@ -29,6 +29,8 @@
 | SCSS-C010 | Governance changes require independent multi-signature approval | DOCUMENTED; implementation UNVERIFIED | Signature verification code, key/role model, replay protection and tests |
 | SCSS-C011 | SCSS is production-hardened or battle-tested | UNVERIFIED; not supported by current repository evidence | Production deployment evidence, security assessment, incident/limitations disclosure and reproducible tests |
 | SCSS-C012 | SCSS is suitable for national or institutional deployment | PLANNED / UNVERIFIED | Deployment architecture, assurance case, legal/security review and operational validation |
+| SCSS-C013 | SCSS is the first formal AI Constitutional Operating System | UNVERIFIED novelty claim | Systematic literature review, explicit novelty criteria and independent scholarly assessment |
+| SCSS-C014 | Formal proof sketches establish deployed-system security properties | UNVERIFIED; specification argument only | Formal model, assumptions, machine-checkable proof where feasible, implementation correspondence and independent verification |
 
 ## Repository evidence observed
 
