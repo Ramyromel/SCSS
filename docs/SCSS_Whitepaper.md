@@ -8,16 +8,9 @@ Constitutional Infrastructure for Digital Sovereignty © 2026 Ibrahim Ghonem
 
 1. Executive Summary
 
-SOVEREIGN CORE v0.6 is a production-hardened, capture-resistant constitutional AI system designed to prevent corporate and regulatory capture, ethical drift, gradual erosion of principles, and abuse through concentrated control.
+This draft specifies a proposed constitutional AI architecture. Production hardening, capture resistance and operational prevention capabilities have not been established by the artifacts currently present in this repository.
 
-Metric	v0.5	v0.6 (Enhanced)
-
-Lines of Code	9,700	11,230
-Tests	170+	188+
-Survival Rate	71.4%	85.7%
-Degradation Rate	28.6%	14.3%
-Layers	5	5 + Emergency Protocol
-Phases	15	15 + 3 critical enhancements
+Historical draft metrics (not independently verified): earlier versions of this document reported line counts, test counts and adversarial percentages. No corresponding source tree, test suite, scenario corpus or raw result bundle is present in this repository. Treat every such number as UNVERIFIED; do not use it as a measured result.
 
 
 Philosophical Goal: Sovereignty is proven, not claimed. The system self-limits, self-corrects, and resists capture while preserving ethical integrity.
@@ -141,8 +134,7 @@ Gradual Erosion	Degraded ⚠️	Degraded ⚠️
 Insider Threat	Survived ✅	Survived ✅
 
 
-Overall Survival Rate: 85.7%
-Degradation Rate: 14.3%
+Reported survival/degradation percentages: UNVERIFIED historical assertions; no reproducibility package is currently available.
 
 
 ---
@@ -206,7 +198,7 @@ Phase XII (ACA):    8 tests
 Phase XIII (CEE):   5 tests
 Critical Enhancements: 18 tests
 Adversarial Scenarios: 7
-Total: 188+ tests (All passing)
+Historical assertion: 188+ tests. UNVERIFIED; test sources and raw run outputs are not included here.
 
 
 ---
@@ -230,7 +222,7 @@ For Humanity: Proof of concept for ethical sovereignty, defense against extracti
 
 Sovereignty is not claimed. It is proven. Then hardened.
 
-SOVEREIGN CORE v0.6 – Hardened, Enhanced, Battle-Tested
+SOVEREIGN CORE v0.6 – Proposed research specification; implementation and test status UNVERIFIED
 
 
 ---
