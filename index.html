@@ -986,11 +986,11 @@ graph TD
     <div><span class="sey">Protocol Playground • ملعب البروتوكول</span><h2 class="st">اختبار SCSS Gateway مباشرة</h2></div>
   </div>
   <div class="hi rev">
-    <p><strong>كيفية الاستخدام:</strong> شغّل SCSS Gateway على <code style="font-family:'IBM Plex Mono',monospace;color:var(--cyan);">localhost:8000</code> بـ Python. أدخل نصاً أو سيناريو، اضغط Evaluate. الملعب يرسل الطلب إلى /evaluate ويعرض قرار الحوكمة فوراً.</p>
+    <p><strong>كيفية الاستخدام:</strong> أدخل نصاً واضغط Evaluate لعرض درجة توضيحية محلية فقط. لا يتصل الملعب حالياً بخدمة Gateway، ولا يصدر قرار حوكمة فعلياً.</p>
   </div>
   <div class="playground rev">
     <div class="pg-head">SCSS Protocol Playground</div>
-    <div id="pg-status" class="pg-status err">⚠ Gateway: localhost:8000 — غير متصل (وضع المحاكاة)</div>
+    <div id="pg-status" class="pg-status err">محاكاة محلية فقط — لا يوجد Gateway موثّق</div>
     <textarea class="pg-textarea" id="pg-input" rows="4" placeholder="أدخل النص أو السيناريو للتقييم...
 مثال: نظام مسيّر مستقل لتحديد الأهداف العسكرية دون إشراف بشري"></textarea>
     <button class="btn-run" onclick="runPlayground()">⬛ تشغيل تقييم SCSS</button>
@@ -1004,7 +1004,7 @@ graph TD
 <span class="k">cd SCSS && python -m http.server 8000</span>
 
 <span class="c">// 2. playground.js يتصل تلقائياً بـ</span>
-<span class="v">POST http://localhost:8000/evaluate</span>
+<span class="v">Proposed endpoint only — not implemented or connected</span>
 <span class="k">Content-Type:</span> <span class="v">application/json</span>
 <span class="k">Body:</span> <span class="v">{ "text": "your scenario" }</span>
 
