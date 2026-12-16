@@ -1,3 +1,7 @@
+> **Verification notice (December 2026):** This document is a research specification/proposal, not a report of a verified production implementation. The current public repository does not include the runtime source tree, build manifest, test suite, adversarial scenario corpus or raw results needed to substantiate implementation and effectiveness claims. Statements about non-bypassability, immutable logging, multi-signature enforcement, test counts and survival rates are therefore **UNVERIFIED** unless separately supported by evidence linked in the [claims register](claims-evidence.md). Formal definitions and proof sketches in this document should be read as proposed specifications, not proofs about deployed software.
+
+---
+
 # AI Constitutional Operating Systems:
 ## Infrastructure-Level Governance for Artificial Intelligence
 
@@ -10,15 +14,15 @@ Repository: https://github.com/Ramyromel/SCSS
 
 ## Abstract
 
-We present **SCSS (Sovereign Constitutional Security Suite)**, the first formal specification of an *AI Constitutional Operating System (AI-COS)* — a governance kernel that enforces constitutional ethical constraints at the infrastructure layer, independent of any specific AI model or training methodology.
+This paper proposes **SCSS (Sovereign Constitutional Security Suite)** as an *AI Constitutional Operating System (AI-COS)* research model: a governance layer intended to evaluate AI actions against explicit constraints. The novelty of this framing and its effectiveness require independent literature review and empirical evaluation.
 
 Existing AI governance approaches embed ethics either inside model training (Constitutional AI) or at the policy layer (usage guidelines, regulation). Both approaches share a critical structural flaw: they can be bypassed by sufficiently motivated operators, developers, or institutions.
 
-SCSS proposes a third approach: **ethics as infrastructure**. The SCSS Kernel sits between AI model outputs and execution, making constitutional evaluation a mandatory, non-bypassable step — the way an OS kernel mediates hardware access.
+SCSS proposes a third approach: **ethics as infrastructure**. The proposed design places a governance layer between AI model outputs and downstream execution. Whether it can mediate every relevant execution path or resist bypass is an implementation and assurance question, not an established property of the current repository.
 
 We define: (1) the formal semantics of the Human Dignity Policy Language (HDPL), a machine-enforceable constitutional language; (2) mathematical definitions of the core evaluation algorithms, including `dignity_violation_score`, `persuasion_level`, and `projected_impact`; (3) a formal threat model covering seven adversary classes; and (4) the Anti-Capture Architecture (ACA), a structural mechanism for detecting and resisting institutional takeover.
 
-Our adversarial simulation results show an **85.7% constitutional survival rate** across five threat scenarios. The reference implementation, SOVEREIGN CORE, is approximately 11,000 lines of safe Rust code with zero `unsafe` blocks.
+Earlier drafts reported an **85.7% constitutional survival rate** and an approximately **11,000-line Rust implementation**. These figures are unverified historical assertions: the current repository does not include the corresponding runtime source, test harness, scenario corpus or raw results.
 
 **Keywords:** AI governance, constitutional AI, AI safety, ethical infrastructure, governance protocols, institutional capture resistance, policy enforcement
 
@@ -48,7 +52,7 @@ The analogy is precise: just as an OS kernel mediates all hardware access regard
 
 ### 1.1 Contributions
 
-This paper makes the following contributions:
+This paper proposes the following research contributions, subject to independent review and implementation:
 
 1. **The AI-COS Model:** A formal architectural definition of an AI Constitutional Operating System, distinguishing it from existing governance approaches.
 
@@ -60,7 +64,7 @@ This paper makes the following contributions:
 
 5. **Anti-Capture Architecture (ACA):** A formal definition of the capture resistance mechanism, including detection signal formalization and institutional pressure metrics.
 
-6. **Adversarial Simulation Results:** Quantitative results from seven simulation scenarios testing constitutional survival under adversarial conditions.
+6. **Adversarial Evaluation Plan:** A proposed evaluation approach. No independently reproducible adversarial result is established by the current repository.
 
 ---
 

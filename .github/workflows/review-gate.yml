@@ -1,0 +1,28 @@
+name: Review package checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "review/**"
+
+permissions:
+  contents: read
+
+jobs:
+  documentation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install documentation tools
+        run: python -m pip install mkdocs mkdocs-material
+      - name: Validate review package
+        run: python scripts/check_review_package.py
+      - name: Build documentation strictly
+        run: mkdocs build --strict

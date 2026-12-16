@@ -1,4 +1,4 @@
-site_name: SCSS Documentation
+site_name: SCSS Research Documentation
 site_url: https://ramyromel.github.io/SCSS
 repo_url: https://github.com/Ramyromel/SCSS
 
@@ -8,10 +8,11 @@ theme:
 docs_dir: docs
 
 nav:
-  - Home: index.md
+  - Overview: index.md
   - Architecture: architecture.md
-  - Whitepaper:
-      - SCSS Whitepaper: SCSS_Whitepaper.md
-  - Testing: testing.md
+  - Whitepaper: whitepaper.md
+  - Claims & Evidence: claims-evidence.md
+  - Human Review Readiness: review-readiness.md
+  - Testing Status: testing.md
   - Philosophy: philosophy.md
   - License: license.md

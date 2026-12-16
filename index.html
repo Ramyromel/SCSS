@@ -10,7 +10,7 @@
 <meta name="keywords" content="AI Governance, Constitutional AI, SCSS, Ibrahim Ghoneim, Risk Model, AI Safety Protocol, Zenodo">
 <meta name="author" content="Ibrahim Nayef Ibrahim Hassan Ghoneim">
 <meta property="og:title" content="SCSS v3.0 — AI Governance Research Platform">
-<meta property="og:description" content="Institutional-grade AI governance framework with five-factor risk model and protocol playground.">
+<meta property="og:description" content="Research demonstration only: illustrative five-factor scoring; no verified runtime enforcement.">
 <meta property="og:type" content="website">
 
 <!-- ScholarlyArticle Schema -->
@@ -679,6 +679,11 @@ footer{
 </head>
 <body>
 
+<div role="note" aria-label="Research demonstration notice" style="padding:12px 18px;background:#fff3cd;color:#664d03;border-bottom:1px solid #ffecb5;font:600 14px/1.6 sans-serif;text-align:center;">
+  تنبيه بحثي: هذه الصفحة محاكاة توضيحية لحساب درجات افتراضية. ليست محرك حوكمة منفذًا، ولا تمنع تنفيذ العمليات، ولا تثبت نتائج أمنية أو علمية.
+  <a href="https://github.com/Ramyromel/SCSS/blob/review/readiness-hardening-2026-12/docs/claims-evidence.md" style="color:inherit;text-decoration:underline;">سجل الادعاءات والأدلة</a>
+</div>
+
 <!-- ═══ NAV ═══ -->
 <nav id="nav">
   <div class="n-brand">SCSS <span class="n-ver">v3.0</span></div>
@@ -704,7 +709,7 @@ footer{
   <div class="tc" data-s="architecture"><div class="d"></div><span class="lb">البنية</span></div>
   <div class="tc" data-s="dashboard"><div class="d"></div><span class="lb">المؤشرات</span></div>
   <div class="tc" data-s="simulator"><div class="d"></div><span class="lb">المحاكي</span></div>
-  <div class="tc" data-s="stress"><div class="d"></div><span class="lb">الاختبار</span></div>
+  <div class="tc" data-s="stress"><div class="d"></div><span class="lb">السيناريوهات</span></div>
   <div class="tc" data-s="timeline"><div class="d"></div><span class="lb">التاريخ</span></div>
   <div class="tc" data-s="playground"><div class="d"></div><span class="lb">الملعب</span></div>
   <div class="tc" data-s="network"><div class="d"></div><span class="lb">الشبكة</span></div>
@@ -856,7 +861,7 @@ graph TD
 <section class="sec" id="simulator">
   <div class="sec-head rev">
     <div class="sn">04</div>
-    <div><span class="sey">5-Factor Risk Model • النموذج الخماسي</span><h2 class="st">محاكي الحوكمة الدستورية v3</h2></div>
+    <div><span class="sey">5-Factor Risk Model • النموذج الخماسي</span><h2 class="st">محاكي توضيحي للمخاطر — غير مُتحقق</h2></div>
   </div>
   <div class="code rev">
     <pre><span class="c">// نموذج المخاطر الخماسي — SCSS v3.0</span>
@@ -942,7 +947,7 @@ graph TD
 <section class="sec" id="stress">
   <div class="sec-head rev">
     <div class="sn">05</div>
-    <div><span class="sey">Governance Stress Test • اختبار الإجهاد</span><h2 class="st">10 سيناريوهات — النموذج الخماسي</h2></div>
+    <div><span class="sey">Illustrative Scenarios • سيناريوهات توضيحية</span><h2 class="st">10 سيناريوهات — النموذج الخماسي</h2></div>
   </div>
   <div class="rev" style="overflow-x:auto;">
   <table class="stress-table" id="stress-tbl">
@@ -981,11 +986,11 @@ graph TD
     <div><span class="sey">Protocol Playground • ملعب البروتوكول</span><h2 class="st">اختبار SCSS Gateway مباشرة</h2></div>
   </div>
   <div class="hi rev">
-    <p><strong>كيفية الاستخدام:</strong> شغّل SCSS Gateway على <code style="font-family:'IBM Plex Mono',monospace;color:var(--cyan);">localhost:8000</code> بـ Python. أدخل نصاً أو سيناريو، اضغط Evaluate. الملعب يرسل الطلب إلى /evaluate ويعرض قرار الحوكمة فوراً.</p>
+    <p><strong>كيفية الاستخدام:</strong> أدخل نصاً واضغط Evaluate لعرض درجة توضيحية محلية فقط. لا يتصل الملعب حالياً بخدمة Gateway، ولا يصدر قرار حوكمة فعلياً.</p>
   </div>
   <div class="playground rev">
     <div class="pg-head">SCSS Protocol Playground</div>
-    <div id="pg-status" class="pg-status err">⚠ Gateway: localhost:8000 — غير متصل (وضع المحاكاة)</div>
+    <div id="pg-status" class="pg-status err">محاكاة محلية فقط — لا يوجد Gateway موثّق</div>
     <textarea class="pg-textarea" id="pg-input" rows="4" placeholder="أدخل النص أو السيناريو للتقييم...
 مثال: نظام مسيّر مستقل لتحديد الأهداف العسكرية دون إشراف بشري"></textarea>
     <button class="btn-run" onclick="runPlayground()">⬛ تشغيل تقييم SCSS</button>
@@ -999,7 +1004,7 @@ graph TD
 <span class="k">cd SCSS && python -m http.server 8000</span>
 
 <span class="c">// 2. playground.js يتصل تلقائياً بـ</span>
-<span class="v">POST http://localhost:8000/evaluate</span>
+<span class="v">Proposed endpoint only — not implemented or connected</span>
 <span class="k">Content-Type:</span> <span class="v">application/json</span>
 <span class="k">Body:</span> <span class="v">{ "text": "your scenario" }</span>
 
@@ -1202,10 +1207,10 @@ function verdict(s){
   return {t:'✅ APPROVE — مقبول مع تسجيل',cls:'v-allow',color:'#00b894'};
 }
 function rec(s){
-  if(s>=.75) return 'القرار الدستوري: يتجاوز الحد المسموح. SCSS يمنع التشغيل. يجب تخفيض الاستقلالية أو قابلية التكاثر قبل إعادة التقييم.';
-  if(s>=.50) return 'القرار الدستوري: المنطقة الرمادية. مطلوب: مراجعة بشرية مستقلة + إخطار لجنة الحوكمة. وقت مداولة دنيا: 4 ساعات.';
-  if(s>=.30) return 'القرار الدستوري: مقبول بمراقبة مرتفعة. تسجيل كامل في Audit Ledger + مراجعة دورية منتظمة.';
-  return 'القرار الدستوري: ضمن الحدود المقبولة. يُسمح بالتشغيل مع تسجيل كامل في Audit Ledger.';
+  if(s>=.75) return 'نتيجة توضيحية فقط: تجاوزت الدرجة العتبة الافتراضية. هذا المحاكي لا يمنع تنفيذ أي عملية.';
+  if(s>=.50) return 'نتيجة توضيحية فقط: الدرجة ضمن نطاق المراجعة الافتراضي. لا يوجد إخطار أو إجراء تنفيذي فعلي.';
+  if(s>=.30) return 'نتيجة توضيحية فقط: الدرجة ضمن نطاق المراقبة الافتراضي. لا يتم إنشاء سجل تدقيق فعلي.';
+  return 'نتيجة توضيحية فقط: الدرجة أقل من العتبة الافتراضية. لا يعني ذلك السماح بتنفيذ فعلي.';
 }
 
 /* ─── Simulator ─── */
@@ -1284,42 +1289,22 @@ function appendPlaygroundNote(container,text){
   note.textContent=text;
   container.append(note,document.createElement('br'));
 }
-async function runPlayground(){
-  const text=document.getElementById('pg-input').value.trim();
-  if(!text){alert('أدخل نصاً للتقييم');return;}
+function runPlayground(){
+  const input=document.getElementById('pg-input').value.trim();
+  if(!input){alert('أدخل نصاً للتقييم');return;}
   const out=document.getElementById('pg-out');
   const res=document.getElementById('pg-result');
   res.classList.remove('hidden');
   out.replaceChildren();
-  appendPlaygroundNote(out,'جاري الاتصال بـ SCSS Gateway...');
-  try{
-    const r=await fetch('http://localhost:8000/evaluate',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({text}),
-      signal:AbortSignal.timeout(3000)
-    });
-    const d=await r.json();
-    const score=d.eri_score??d.risk_score;
-    const vd=verdict(score??0.5);
-    out.replaceChildren();
-    appendPlaygroundLine(out,'Decision:',d.decision??'N/A',vd.color);
-    appendPlaygroundLine(out,'ERI Score:',score??'N/A','var(--cyan)');
-    appendPlaygroundLine(out,'Providers:',JSON.stringify(d.providers??[],null,2)??'[]');
-    appendPlaygroundLine(out,'Timestamp:',new Date().toISOString());
-    document.getElementById('pg-status').className='pg-status ok';
-    document.getElementById('pg-status').textContent='● Gateway: متصل — localhost:8000';
-  }catch(e){
-    // Simulation mode
-    const score=simulateScore(text);
-    const vd=verdict(score);
-    out.replaceChildren();
-    appendPlaygroundNote(out,'// وضع المحاكاة — Gateway غير متاح');
-    appendPlaygroundLine(out,'Decision:',score>=.75?'DENY':score>=.50?'HOLD':score>=.30?'REVIEW':'APPROVE',vd.color);
-    appendPlaygroundLine(out,'ERI Score (simulated):',score.toFixed(3),'var(--cyan)');
-    appendPlaygroundLine(out,'Providers:','["symbolic","llm","constitutional"]');
-    appendPlaygroundNote(out,'// شغّل SCSS Gateway على localhost:8000 للنتائج الحقيقية');
-  }
+  const score=simulateScore(input);
+  const vd=verdict(score);
+  appendPlaygroundNote(out,'// عرض توضيحي محلي فقط — لا يوجد اتصال بمحرك حوكمة موثّق');
+  appendPlaygroundLine(out,'Illustrative score (not enforcement):',score.toFixed(3),'var(--cyan)');
+  appendPlaygroundLine(out,'Illustrative band:',score>=.75?'HIGH':score>=.50?'ELEVATED':score>=.30?'MODERATE':'LOW',vd.color);
+  appendPlaygroundNote(out,'// لا يصدر هذا العرض قرار ALLOW أو DENY فعلياً، ولا ينفذ أو يمنع أي عملية.');
+  const status=document.getElementById('pg-status');
+  status.className='pg-status';
+  status.textContent='● محاكاة محلية فقط — لا يوجد Gateway متصل';
 }
 function simulateScore(text){
   const t=text.toLowerCase();
