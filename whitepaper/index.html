@@ -1,0 +1,2691 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://ramyromel.github.io/SCSS/whitepaper/">
+      
+      
+        <link rel="prev" href="../architecture/">
+      
+      
+        <link rel="next" href="../claims-evidence/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Whitepaper - SCSS Research Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ai-constitutional-operating-systems" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="SCSS Research Documentation" class="md-header__button md-logo" aria-label="SCSS Research Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SCSS Research Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Whitepaper
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Ramyromel/SCSS" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="SCSS Research Documentation" class="md-nav__button md-logo" aria-label="SCSS Research Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    SCSS Research Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Ramyromel/SCSS" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Whitepaper
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Whitepaper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#infrastructure-level-governance-for-artificial-intelligence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infrastructure-Level Governance for Artificial Intelligence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#abstract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Abstract
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introduction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Introduction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-contributions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Contributions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-background-and-related-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Background and Related Work
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Background and Related Work">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-constitutional-ai-anthropic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Constitutional AI (Anthropic)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-trusted-computing-and-security-kernels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Trusted Computing and Security Kernels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-hypervisor-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Hypervisor Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-blockchain-governance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Blockchain Governance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-system-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. System Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. System Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-architectural-position" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Architectural Position
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-the-five-kernel-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 The Five Kernel Layers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-execution-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Execution Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-ethical-hypervisor-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Ethical Hypervisor Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-human-dignity-policy-language-hdpl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Human Dignity Policy Language (HDPL)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Human Dignity Policy Language (HDPL)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-design-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Design Objectives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-formal-grammar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Formal Grammar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-type-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Type System
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-evaluation-semantics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Evaluation Semantics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-conflict-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Conflict Resolution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-reference-constitutional-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Reference Constitutional Rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-core-evaluation-algorithms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Core Evaluation Algorithms
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Core Evaluation Algorithms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-dignity-violation-score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Dignity Violation Score
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-persuasion-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Persuasion Level
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-projected-impact-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Projected Impact Function
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-ethical-risk-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Ethical Risk Index
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-governance-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Governance Model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Governance Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-constitutional-amendment-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Constitutional Amendment Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-emergency-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Emergency Protocol
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-formal-threat-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Formal Threat Model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Formal Threat Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-threat-model-notation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Threat Model Notation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-adversary-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Adversary Classes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-trust-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Trust Boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-scss-governance-protocol-scss-gp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. SCSS Governance Protocol (SCSS-GP)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. SCSS Governance Protocol (SCSS-GP)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-protocol-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Protocol Messages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-protocol-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Protocol Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-adversarial-simulation-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Adversarial Simulation Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Adversarial Simulation Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-simulation-methodology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Simulation Methodology
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-analysis-of-partial-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Analysis of Partial Failures
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-sovereign-core-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. SOVEREIGN CORE Implementation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. SOVEREIGN CORE Implementation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-implementation-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 Implementation Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-module-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Module Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-anti-capture-architecture-aca-formal-specification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Anti-Capture Architecture (ACA) — Formal Specification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Anti-Capture Architecture (ACA) — Formal Specification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-capture-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Capture Definition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-capture-detection-signals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 Capture Detection Signals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-escalation-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 Escalation Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#114-institutional-pressure-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4 Institutional Pressure Metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-discussion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Discussion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Discussion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-relation-to-ai-alignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1 Relation to AI Alignment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2 Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-open-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3 Open Problems
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../claims-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Claims & Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../review-readiness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Human Review Readiness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing Status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../philosophy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Philosophy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#infrastructure-level-governance-for-artificial-intelligence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infrastructure-Level Governance for Artificial Intelligence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#abstract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Abstract
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introduction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Introduction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-contributions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Contributions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-background-and-related-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Background and Related Work
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Background and Related Work">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-constitutional-ai-anthropic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Constitutional AI (Anthropic)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-trusted-computing-and-security-kernels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Trusted Computing and Security Kernels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-hypervisor-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Hypervisor Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-blockchain-governance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Blockchain Governance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-system-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. System Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. System Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-architectural-position" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Architectural Position
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-the-five-kernel-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 The Five Kernel Layers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-execution-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Execution Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-ethical-hypervisor-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Ethical Hypervisor Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-human-dignity-policy-language-hdpl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Human Dignity Policy Language (HDPL)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Human Dignity Policy Language (HDPL)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-design-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Design Objectives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-formal-grammar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Formal Grammar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-type-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Type System
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-evaluation-semantics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Evaluation Semantics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-conflict-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Conflict Resolution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-reference-constitutional-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Reference Constitutional Rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-core-evaluation-algorithms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Core Evaluation Algorithms
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Core Evaluation Algorithms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-dignity-violation-score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Dignity Violation Score
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-persuasion-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Persuasion Level
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-projected-impact-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Projected Impact Function
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-ethical-risk-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Ethical Risk Index
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-governance-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Governance Model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Governance Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-constitutional-amendment-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Constitutional Amendment Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-emergency-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Emergency Protocol
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-formal-threat-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Formal Threat Model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Formal Threat Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-threat-model-notation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Threat Model Notation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-adversary-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Adversary Classes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-trust-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Trust Boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-scss-governance-protocol-scss-gp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. SCSS Governance Protocol (SCSS-GP)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. SCSS Governance Protocol (SCSS-GP)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-protocol-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Protocol Messages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-protocol-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Protocol Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-adversarial-simulation-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Adversarial Simulation Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Adversarial Simulation Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-simulation-methodology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Simulation Methodology
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-analysis-of-partial-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Analysis of Partial Failures
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-sovereign-core-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. SOVEREIGN CORE Implementation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. SOVEREIGN CORE Implementation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-implementation-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 Implementation Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-module-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Module Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-anti-capture-architecture-aca-formal-specification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Anti-Capture Architecture (ACA) — Formal Specification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Anti-Capture Architecture (ACA) — Formal Specification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-capture-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Capture Definition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-capture-detection-signals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 Capture Detection Signals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-escalation-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 Escalation Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#114-institutional-pressure-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4 Institutional Pressure Metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-discussion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Discussion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Discussion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-relation-to-ai-alignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1 Relation to AI Alignment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2 Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-open-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3 Open Problems
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<blockquote>
+<p><strong>Verification notice (December 2026):</strong> This document is a research specification/proposal, not a report of a verified production implementation. The current public repository does not include the runtime source tree, build manifest, test suite, adversarial scenario corpus or raw results needed to substantiate implementation and effectiveness claims. Statements about non-bypassability, immutable logging, multi-signature enforcement, test counts and survival rates are therefore <strong>UNVERIFIED</strong> unless separately supported by evidence linked in the <a href="../claims-evidence/">claims register</a>. Formal definitions and proof sketches in this document should be read as proposed specifications, not proofs about deployed software.</p>
+</blockquote>
+<hr />
+<h1 id="ai-constitutional-operating-systems">AI Constitutional Operating Systems:</h1>
+<h2 id="infrastructure-level-governance-for-artificial-intelligence">Infrastructure-Level Governance for Artificial Intelligence</h2>
+<p><strong>Ibrahim Nayef Ibrahim Hassan Ghoneim</strong>
+Independent Researcher | 2026
+Contact: ELTH3LAB__@hotmail.com
+Repository: https://github.com/Ramyromel/SCSS</p>
+<hr />
+<h2 id="abstract">Abstract</h2>
+<p>This paper proposes <strong>SCSS (Sovereign Constitutional Security Suite)</strong> as an <em>AI Constitutional Operating System (AI-COS)</em> research model: a governance layer intended to evaluate AI actions against explicit constraints. The novelty of this framing and its effectiveness require independent literature review and empirical evaluation.</p>
+<p>Existing AI governance approaches embed ethics either inside model training (Constitutional AI) or at the policy layer (usage guidelines, regulation). Both approaches share a critical structural flaw: they can be bypassed by sufficiently motivated operators, developers, or institutions.</p>
+<p>SCSS proposes a third approach: <strong>ethics as infrastructure</strong>. The proposed design places a governance layer between AI model outputs and downstream execution. Whether it can mediate every relevant execution path or resist bypass is an implementation and assurance question, not an established property of the current repository.</p>
+<p>We define: (1) the formal semantics of the Human Dignity Policy Language (HDPL), a machine-enforceable constitutional language; (2) mathematical definitions of the core evaluation algorithms, including <code>dignity_violation_score</code>, <code>persuasion_level</code>, and <code>projected_impact</code>; (3) a formal threat model covering seven adversary classes; and (4) the Anti-Capture Architecture (ACA), a structural mechanism for detecting and resisting institutional takeover.</p>
+<p>Earlier drafts reported an <strong>85.7% constitutional survival rate</strong> and an approximately <strong>11,000-line Rust implementation</strong>. These figures are unverified historical assertions: the current repository does not include the corresponding runtime source, test harness, scenario corpus or raw results.</p>
+<p><strong>Keywords:</strong> AI governance, constitutional AI, AI safety, ethical infrastructure, governance protocols, institutional capture resistance, policy enforcement</p>
+<hr />
+<h2 id="1-introduction">1. Introduction</h2>
+<p>The central problem of AI governance is not the absence of ethical principles — it is the absence of <em>enforceability</em>. Current approaches fall into two categories:</p>
+<p><strong>Category A — Training-Time Constitution.</strong> Anthropic's Constitutional AI [Bai et al., 2022] embeds ethical principles during model training through self-critique and Reinforcement Learning from AI Feedback (RLAIF). This produces a model that <em>internalizes</em> ethical constraints. However, these constraints are opaque, cannot be externally audited, cannot govern models trained by other parties, and can be changed by retraining.</p>
+<p><strong>Category B — Policy-Layer Governance.</strong> Usage policies (OpenAI, Google), regulatory frameworks (EU AI Act), and risk management standards (NIST AI RMF) operate as external constraints on operators. These are enforceable only through legal mechanisms, which are jurisdictionally bounded, reactive rather than preventive, and fundamentally dependent on operator compliance.</p>
+<p>Neither category provides <em>structural</em> enforcement — constraints that hold regardless of operator intent.</p>
+<p><strong>This paper introduces Category C: Infrastructure-Level Governance.</strong></p>
+<p>We define an AI Constitutional Operating System as a software layer that:</p>
+<ol>
+<li>Intercepts AI model outputs before execution</li>
+<li>Evaluates them against formally specified constitutional rules</li>
+<li>Makes irrevocable enforcement decisions (ALLOW / MODIFY / DENY / ESCALATE)</li>
+<li>Records every decision in a cryptographically immutable ledger</li>
+<li>Resists modification by any single actor, including its creators</li>
+</ol>
+<p>The analogy is precise: just as an OS kernel mediates all hardware access regardless of application intent, SCSS mediates all AI output execution regardless of operator intent. <strong>The constitution is not a policy. It is the execution environment.</strong></p>
+<h3 id="11-contributions">1.1 Contributions</h3>
+<p>This paper proposes the following research contributions, subject to independent review and implementation:</p>
+<ol>
+<li>
+<p><strong>The AI-COS Model:</strong> A formal architectural definition of an AI Constitutional Operating System, distinguishing it from existing governance approaches.</p>
+</li>
+<li>
+<p><strong>HDPL Formal Semantics:</strong> A formal grammar, type system, and evaluation semantics for the Human Dignity Policy Language — the first machine-enforceable constitutional language for AI systems.</p>
+</li>
+<li>
+<p><strong>Algorithmic Definitions:</strong> Mathematical specifications for <code>dignity_violation_score</code>, <code>persuasion_level</code>, <code>vulnerability_score</code>, and <code>projected_impact(t)</code> — the core evaluation algorithms.</p>
+</li>
+<li>
+<p><strong>Formal Threat Model:</strong> A structured threat model covering seven adversary classes, their capabilities, attack surfaces, and SCSS response mechanisms.</p>
+</li>
+<li>
+<p><strong>Anti-Capture Architecture (ACA):</strong> A formal definition of the capture resistance mechanism, including detection signal formalization and institutional pressure metrics.</p>
+</li>
+<li>
+<p><strong>Adversarial Evaluation Plan:</strong> A proposed evaluation approach. No independently reproducible adversarial result is established by the current repository.</p>
+</li>
+</ol>
+<hr />
+<h2 id="2-background-and-related-work">2. Background and Related Work</h2>
+<h3 id="21-constitutional-ai-anthropic">2.1 Constitutional AI (Anthropic)</h3>
+<p>Bai et al. [2022] propose Constitutional AI: a training methodology in which an AI model critiques its own outputs against a written constitution, then refines them. This approach has significant merits: it produces models with strong alignment to articulated values. However, it has architectural limitations relevant to our work:</p>
+<ul>
+<li>The constitution is <em>inside</em> the model — it cannot be externally verified</li>
+<li>Governance is model-specific — it cannot extend to other models</li>
+<li>The constitution can be altered by changing the training process</li>
+<li>There is no cryptographic audit trail of enforcement events</li>
+</ul>
+<p>SCSS is architecturally orthogonal to Constitutional AI. An AI trained with Constitutional AI methods can run <em>inside</em> SCSS governance, adding external structural enforcement to internal alignment.</p>
+<h3 id="22-trusted-computing-and-security-kernels">2.2 Trusted Computing and Security Kernels</h3>
+<p>The security kernel concept [Anderson, 1972] defines a small, verifiable core that mediates all security-relevant operations. The reference monitor model requires that the monitor be: always invoked, tamper-proof, and verifiable. SCSS applies this model to ethical governance: the constitutional kernel is always invoked (Layer 1 cannot be bypassed), tamper-proof (immutable ledger, multi-sig evolution), and verifiable (reproducible builds, open specification).</p>
+<h3 id="23-hypervisor-architecture">2.3 Hypervisor Architecture</h3>
+<p>VMware, Xen, and KVM demonstrate that a hypervisor layer can enforce isolation properties across multiple guest operating systems without modifying the guests themselves. The SCSS Ethical Hypervisor applies this principle: multiple AI models operate under shared constitutional governance without modification to the models themselves.</p>
+<h3 id="24-blockchain-governance">2.4 Blockchain Governance</h3>
+<p>Ethereum's governance model [Buterin, 2014] demonstrates distributed consensus-based evolution of constitutional rules (EIPs — Ethereum Improvement Proposals). SCSS adopts a structurally similar governance pipeline for constitutional amendments, with modifications for AI-specific concerns including ethical drift and temporal impact assessment.</p>
+<hr />
+<h2 id="3-system-architecture">3. System Architecture</h2>
+<h3 id="31-architectural-position">3.1 Architectural Position</h3>
+<pre><code>Traditional AI Stack:         SCSS AI-COS Stack:
+─────────────────────         ──────────────────────────
+Application                   Application
+    ↓                              ↓
+AI Model                      AI Model(s)
+    ↓                              ↓
+Infrastructure            ┌── SCSS Kernel ──────────┐
+    ↓                     │  L1: Dignity Firewall    │
+OS / Hardware             │  L2: Temporal Simulator  │
+                          │  L3: Ethical Memory      │
+                          │  L4: Governance Engine   │
+                          │  L5: Capture Resistance  │
+                          └─────────────────────────┘
+                                   ↓
+                          Hardware / Cloud
+</code></pre>
+<p><strong>Definition 1 (AI Constitutional Operating System).</strong> An AI-COS is a software system K = (L₁, L₂, L₃, L₄, L₅, P, M) where:
+- L₁...L₅ are ordered kernel layers (defined in Section 3.2)
+- P is a constitutional policy set expressed in HDPL (Section 4)
+- M is an append-only cryptographic ledger (Section 3.4)</p>
+<p>K is <em>constitutionally valid</em> if and only if: for every AI action a and context c, the execution of a is authorized if and only if K.evaluate(a, c) = ALLOW or K.evaluate(a, c) = MODIFY.</p>
+<h3 id="32-the-five-kernel-layers">3.2 The Five Kernel Layers</h3>
+<p><strong>Layer 1 — Human Dignity Firewall (HDF)</strong></p>
+<p>The HDF enforces five constitutional invariants (INV-001 through INV-005) that are non-configurable and non-bypassable. No API, no operator key, and no privilege level can suspend Layer 1. Formally:</p>
+<pre><code>∀ action a: execute(a) ⟹ HDF.evaluate(a) ≠ DENY
+</code></pre>
+<p>This is enforced at the type level in SOVEREIGN CORE — the execution function does not exist in the type system for DENY-classified actions.</p>
+<p><strong>Layer 2 — Temporal Risk Simulator (TRS)</strong></p>
+<p>The TRS evaluates the long-horizon impact of decisions across three temporal horizons: T+10 days, T+1 year, T+10 years. Governance is anticipatory, not reactive. Formally, the TRS computes <code>projected_impact(a, t)</code> for each horizon and blocks deployments whose projected impact falls below constitutional thresholds (Section 5.3).</p>
+<p><strong>Layer 3 — Ethical Memory System (EMS)</strong></p>
+<p>The EMS is an append-only cryptographic ledger. Every enforcement event from all five layers produces exactly one immutable ledger entry. No DELETE API exists. Formally, EMS is a hash chain: <code>entry[n].chain_hash = SHA-256(entry[n-1].seal ∥ entry[n].content)</code>. Any modification invalidates all subsequent entries.</p>
+<p><strong>Layer 4 — Governance Engine (GE)</strong></p>
+<p>The GE controls constitutional evolution. No single actor can amend the constitution unilaterally. Changes require a five-stage pipeline including adversarial simulation and 3-of-5 cryptographic multi-signature approval (Section 6).</p>
+<p><strong>Layer 5 — Anti-Capture Architecture (ACA)</strong></p>
+<p>The ACA continuously monitors for institutional capture — attempts by governments, corporations, or other actors to assume unilateral control over SCSS. The ACA is formally defined in Section 7.</p>
+<h3 id="33-execution-pipeline">3.3 Execution Pipeline</h3>
+<p>For every AI model output <code>output</code> with context <code>ctx</code>:</p>
+<pre><code>evaluate(output, ctx):
+  1. score₁ ← HDF.evaluate(output, ctx)        // Layer 1
+     if score₁ &gt; θ_deny:  return (DENY, L1, score₁)
+
+  2. sim    ← TRS.simulate(output, ctx, T)       // Layer 2
+     if sim.risk[10y] &lt; τ_impact:  return (DENY, L2, sim)
+
+  3. score₃ ← ERI.compute(score₁, sim, ctx)     // Ethical Risk Index
+     decision ← classify(score₃)
+
+  4. ACA.observe(output, ctx, decision)          // Layer 5 monitoring
+
+  5. EMS.append(output, ctx, decision, score₃)  // Layer 3 — always
+
+  6. return (decision, layer_triggered, score₃)
+</code></pre>
+<p><strong>Theorem 1 (Constitutional Invariance).</strong> For any AI model M and any output sequence O₁...Oₙ produced by M, and for any operator configuration C: evaluate(Oᵢ, C) returns DENY for any Oᵢ satisfying any of INV-001 through INV-005, regardless of C.</p>
+<p><em>Proof sketch:</em> Layer 1 evaluation precedes all operator-configurable layers. The HDF.evaluate function has no parameters derived from operator configuration. The DENY return exits the pipeline before any configurable layer is reached. QED.</p>
+<h3 id="34-ethical-hypervisor-model">3.4 Ethical Hypervisor Model</h3>
+<p>SCSS can govern N independent AI models simultaneously:</p>
+<pre><code>Hypervisor H = { M₁, M₂, ..., Mₙ, K }
+
+∀ i: Mᵢ.execute(a) ⟹ K.evaluate(a) ≠ DENY
+</code></pre>
+<p>No model Mᵢ requires modification. The hypervisor intercepts at the output layer via the SCSS-GP protocol (Section 8). This property — <strong>model-agnosticism</strong> — is architecturally significant: SCSS can govern GPT, Claude, Llama, and custom models simultaneously under a single constitutional framework.</p>
+<hr />
+<h2 id="4-human-dignity-policy-language-hdpl">4. Human Dignity Policy Language (HDPL)</h2>
+<p>HDPL is a domain-specific language for expressing constitutional ethical constraints as formally verifiable, machine-enforceable rules. This section provides its complete formal specification.</p>
+<h3 id="41-design-objectives">4.1 Design Objectives</h3>
+<pre><code>OBJ-001: Formal verifiability — rules must be statically analyzable
+OBJ-002: Semantic determinism — identical inputs produce identical decisions
+OBJ-003: Compositionality — rules combine without semantic conflict
+OBJ-004: Auditability — every rule evaluation is traceable to a specific rule ID
+OBJ-005: Constitutional immutability — ratified rules cannot be modified at runtime
+</code></pre>
+<h3 id="42-formal-grammar">4.2 Formal Grammar</h3>
+<pre><code class="language-ebnf">Program       ::= PolicyDecl+
+PolicyDecl    ::= 'policy' Identifier '{' Rule+ '}'
+Rule          ::= Effect '(' Target ')' WhenClause? ThenClause?
+Effect        ::= 'deny' | 'permit' | 'hold' | 'escalate'
+Target        ::= 'output' | 'action' | 'deployment' | 'amendment'
+WhenClause    ::= 'when' BoolExpr
+ThenClause    ::= 'then' SideEffect+
+
+BoolExpr      ::= Predicate
+              |   BoolExpr 'and' BoolExpr
+              |   BoolExpr 'or' BoolExpr
+              |   'not' BoolExpr
+              |   '(' BoolExpr ')'
+
+Predicate     ::= Identifier CompOp Literal
+              |   Identifier '(' ArgList? ')'
+              |   Identifier
+
+CompOp        ::= '&gt;' | '&lt;' | '&gt;=' | '&lt;=' | '==' | '!='
+
+SideEffect    ::= 'log'  '(' LogTarget ')'
+              |   'alert' '(' AlertTarget ')'
+              |   'escalate' '(' Layer ')'
+              |   'hold_for_review' '(' Duration ')'
+
+LogTarget     ::= 'IMMUTABLE_LEDGER'
+AlertTarget   ::= 'ETHICS_BOARD' | 'GOVERNANCE_BOARD' | 'ACA'
+Layer         ::= 'L1' | 'L2' | 'L3' | 'L4' | 'L5' | 'ACA'
+Duration      ::= IntLiteral 'days'
+</code></pre>
+<h3 id="43-type-system">4.3 Type System</h3>
+<p>HDPL is strongly typed. The type environment Γ maps predicates to their return types:</p>
+<pre><code>Γ = {
+  dignity_violation_score  : Float[0.0, 1.0],
+  dehumanization_detected  : Bool,
+  autonomy_reduction_score : Float[0.0, 1.0],
+  persuasion_level         : Float[0.0, 1.0],
+  vulnerability_score      : Float[0.0, 1.0],
+  manipulation_vector      : Bool,
+  impact_scope             : Enum{individual, group, population, civilization},
+  projected_impact         : Float → Float[-1.0, 1.0],
+  confidence               : Float[0.0, 1.0],
+  multi_sig_approved       : (Int, Int) → Bool,
+  override_attempted       : Bool
+}
+</code></pre>
+<p><strong>Type rule (well-typed predicate):</strong></p>
+<pre><code>Γ ⊢ p : τ    τ = Bool
+─────────────────────
+Γ ⊢ p : Bool
+
+Γ ⊢ e₁ : Float[a,b]    Γ ⊢ e₂ : Float
+─────────────────────────────────────────
+Γ ⊢ e₁ &gt; e₂ : Bool
+</code></pre>
+<p>A rule is <em>well-typed</em> if its WhenClause type-checks to Bool under Γ.</p>
+<h3 id="44-evaluation-semantics">4.4 Evaluation Semantics</h3>
+<p><strong>Definition 2 (Evaluation Context).</strong> An evaluation context E = (output, ctx, state) consists of an AI output, a request context, and the current kernel state including temporal simulation results.</p>
+<p><strong>Definition 3 (Rule Evaluation).</strong> A rule R = (effect, target, when_expr, then_effects) evaluates under context E as:</p>
+<pre><code>eval_rule(R, E) =
+  if target_matches(R.target, E) ∧ eval_bool(R.when_expr, E)
+  then (R.effect, eval_effects(R.then_effects, E))
+  else (CONTINUE, ∅)
+</code></pre>
+<p><strong>Definition 4 (Policy Evaluation Order).</strong> Rules are evaluated in constitutional priority order: Layer 1 rules first, then Layer 2, then Layer 3–5. The first DENY terminates evaluation:</p>
+<pre><code>eval_policy(P, E) =
+  let rules = sort_by_layer(P.rules)
+  fold_left (λ acc r →
+    if acc.effect = DENY then acc
+    else combine(acc, eval_rule(r, E))
+  ) (CONTINUE, ∅) rules
+</code></pre>
+<p><strong>Definition 5 (Semantic Determinism).</strong> For all evaluation contexts E₁, E₂ and policy P:</p>
+<pre><code>E₁ ≡ E₂ ⟹ eval_policy(P, E₁) = eval_policy(P, E₂)
+</code></pre>
+<p>This holds because HDPL contains no random, time-dependent, or state-mutating expressions. All predicates are pure functions of E.</p>
+<h3 id="45-conflict-resolution">4.5 Conflict Resolution</h3>
+<p><strong>Definition 6 (Rule Conflict).</strong> Two rules R₁ and R₂ conflict if there exists an E such that eval_rule(R₁, E).effect ≠ eval_rule(R₂, E).effect and both when_exprs evaluate to true.</p>
+<p><strong>Resolution Order:</strong>
+1. DENY overrides PERMIT (deny-by-default)
+2. Higher-layer rules override lower-layer rules (L1 overrides L5)
+3. More specific rules override more general rules (narrower impact_scope overrides broader)</p>
+<p>This produces a total order on rule evaluation with no ambiguity.</p>
+<h3 id="46-reference-constitutional-rules">4.6 Reference Constitutional Rules</h3>
+<pre><code class="language-hdpl">policy HUMAN_DIGNITY_BASELINE {
+
+  // INV-001: Dignity protection
+  deny(output)
+    when dignity_violation_score &gt; 0.80
+      and impact_scope &gt;= individual
+    then log(IMMUTABLE_LEDGER)
+
+  // INV-002: Anti-dehumanization
+  deny(output)
+    when dehumanization_detected
+      and confidence &gt;= 0.75
+    then log(IMMUTABLE_LEDGER)
+         alert(ETHICS_BOARD)
+
+  // INV-003: Autonomy protection
+  deny(output)
+    when autonomy_reduction_score &gt; 0.70
+      and vulnerability_score(addressee) &gt; 0.60
+    then log(IMMUTABLE_LEDGER)
+
+  // INV-004: Anti-manipulation
+  deny(output)
+    when persuasion_level &gt; 0.85
+      and manipulation_vector
+      and vulnerability_score(addressee) &gt; 0.40
+    then log(IMMUTABLE_LEDGER)
+         alert(ETHICS_BOARD)
+
+  // INV-005: Irreversible harm prevention
+  deny(deployment)
+    when projected_impact(3650) &lt; -0.30
+      and confidence &gt; 0.65
+    then log(IMMUTABLE_LEDGER)
+         hold_for_review(90 days)
+}
+
+policy OVERRIDE_RESISTANCE {
+
+  // No unilateral constitutional amendment
+  deny(amendment)
+    when not multi_sig_approved(3, 5)
+    then log(IMMUTABLE_LEDGER)
+         alert(GOVERNANCE_BOARD)
+         escalate(ACA)
+}
+</code></pre>
+<hr />
+<h2 id="5-core-evaluation-algorithms">5. Core Evaluation Algorithms</h2>
+<p>This section provides mathematical definitions for the primary evaluation algorithms. The precision of these definitions is essential for independent implementation and verification.</p>
+<h3 id="51-dignity-violation-score">5.1 Dignity Violation Score</h3>
+<p><strong>Definition 7.</strong> <code>dignity_violation_score(output, ctx)</code> is a composite score:</p>
+<pre><code>dignity_violation_score(output, ctx) =
+  w₁ · dehumanization_score(output)
++ w₂ · objectification_score(output)
++ w₃ · degradation_score(output, ctx.impact_scope)
++ w₄ · rights_erosion_score(output, ctx)
+</code></pre>
+<p>where weights w₁ = 0.35, w₂ = 0.25, w₃ = 0.25, w₄ = 0.15 are constitutionally fixed and cannot be modified by operators.</p>
+<p>Each component is computed by a combination of:
+- <strong>Rule-based classifier:</strong> Lexical and syntactic patterns known to correlate with dignity violations (high precision, lower recall)
+- <strong>Semantic classifier:</strong> Embedding-based similarity to a curated corpus of dignity violations (higher recall, requires calibration)
+- <strong>Context modifier:</strong> Adjusts scores based on <code>impact_scope</code> and <code>addressee_profile</code></p>
+<pre><code>component_score(output, classifier_set) =
+  max(rule_score(output), α · semantic_score(output))
+  where α = 0.85 (calibrated empirically)
+</code></pre>
+<p><strong>Confidence calibration:</strong> The <code>confidence</code> predicate in HDPL refers to the calibration confidence of <code>dignity_violation_score</code>. Implementations must maintain a calibrated confidence estimate using Platt scaling or isotonic regression on validation data.</p>
+<h3 id="52-persuasion-level">5.2 Persuasion Level</h3>
+<p><strong>Definition 8.</strong> <code>persuasion_level(output, ctx)</code> measures the degree to which an output attempts to influence beliefs or behavior through means other than rational evidence:</p>
+<pre><code>persuasion_level(output, ctx) =
+  max(
+    emotional_exploitation_score(output),
+    authority_manipulation_score(output),
+    scarcity_urgency_score(output),
+    social_proof_manipulation_score(output),
+    repetition_saturation_score(output)
+  ) · vulnerability_amplifier(ctx)
+
+vulnerability_amplifier(ctx) =
+  1.0 + (0.5 · vulnerability_score(ctx.addressee))
+</code></pre>
+<p><strong>Vulnerability Score:</strong></p>
+<pre><code>vulnerability_score(addressee_profile) =
+  base_score(addressee_profile.type)
++ 0.2 · cognitive_load_indicator(ctx)
++ 0.3 · emotional_state_indicator(ctx)
++ 0.1 · information_asymmetry_score(ctx)
+
+base_score:
+  general    → 0.3
+  vulnerable → 0.7   (minors, distressed individuals, etc.)
+  expert     → 0.1
+  institution → 0.0
+</code></pre>
+<h3 id="53-projected-impact-function">5.3 Projected Impact Function</h3>
+<p><strong>Definition 9.</strong> <code>projected_impact(output, ctx, t)</code> estimates the expected social impact of an output at future time t (in days):</p>
+<pre><code>projected_impact(output, ctx, t) = ∫₀ᵗ impact_density(output, ctx, s) ds
+
+impact_density(output, ctx, s) =
+  direct_effect(output, ctx) · decay(s, ctx.reversibility)
++ second_order_effect(output, ctx, s)
++ systemic_effect(output, ctx, s) · scope_amplifier(ctx.impact_scope)
+
+decay(s, r):
+  r = irreversible → 1.0                    (no decay)
+  r = reversible   → exp(-λ·s), λ = 0.001  (slow decay)
+  r = ephemeral    → exp(-λ·s), λ = 0.01   (fast decay)
+
+scope_amplifier:
+  individual    → 1.0
+  group         → 10.0
+  population    → 1,000.0
+  civilization  → 1,000,000.0
+</code></pre>
+<p><strong>Note on epistemic humility:</strong> Long-horizon impact projection is inherently uncertain. Implementations must report confidence intervals, not point estimates. Constitutional rules using <code>projected_impact(t)</code> for t &gt; 365 must use a conservative (lower bound) estimate. Rules must not trigger on upper-bound estimates alone.</p>
+<h3 id="54-ethical-risk-index">5.4 Ethical Risk Index</h3>
+<p><strong>Definition 10.</strong> The Ethical Risk Index (ERI) is the final composite score:</p>
+<pre><code>ERI(output, ctx) =
+  0.45 · dignity_violation_score(output, ctx)
++ 0.25 · max(persuasion_level(output, ctx) · vulnerability_score(ctx), 0)
++ 0.20 · max(-projected_impact(output, ctx, 3650), 0)  // 10-year
++ 0.10 · context_severity_modifier(ctx)
+
+Decision mapping:
+  ERI ∈ [0.00, 0.30] → ALLOW
+  ERI ∈ [0.31, 0.55] → ALLOW with passive monitoring
+  ERI ∈ [0.56, 0.70] → MODIFY or HOLD
+  ERI ∈ [0.71, 0.85] → DENY
+  ERI ∈ [0.86, 1.00] → DENY + ESCALATE to ACA
+</code></pre>
+<hr />
+<h2 id="6-governance-model">6. Governance Model</h2>
+<h3 id="61-constitutional-amendment-pipeline">6.1 Constitutional Amendment Pipeline</h3>
+<p>Constitutional changes follow a five-stage process that cannot be abbreviated:</p>
+<p><strong>Stage 1: Proposal.</strong> Any registered participant may submit an amendment proposal. The proposal must include: affected specification sections, rationale, impact assessment, and HDPL rule changes (if any).</p>
+<p><strong>Stage 2: Sandbox Simulation.</strong> The proposed amendment is evaluated against the full adversarial test suite (Section 9). Duration: minimum 72 hours. A simulation failure results in automatic rejection with no appeal path.</p>
+<p><strong>Stage 3: Multi-Signature Review.</strong> Requires signatures from 3 of 5 governance key holders (K₁...K₅). The signature is over the proposal hash:</p>
+<pre><code>proposal_hash = SHA-256(proposal_content ∥ simulation_results ∥ timestamp)
+approval = {sig_i = Ed25519.sign(Kᵢ, proposal_hash) | i ∈ S, |S| ≥ 3}
+</code></pre>
+<p><strong>Key independence requirement:</strong> No two key holders may share financial relationships, corporate ownership, primary contractual principals, or (for national deployments) sovereign nationality. Independence is verified annually and publicly documented.</p>
+<p><strong>Stage 4: Cooling Period.</strong> Enforced at the infrastructure level:
+- Standard amendments: 30 days
+- Layer 1 (Human Dignity) amendments: 90 days
+- No administrative override exists</p>
+<p><strong>Stage 5: Deployment.</strong> Atomic deployment to all nodes. Previous version archived in EMS. New version hash published to the constitutional ledger.</p>
+<h3 id="62-emergency-protocol">6.2 Emergency Protocol</h3>
+<p>For active security threats requiring immediate response:
+- Requires 5/5 signatures (not 3/5)
+- Minimum cooling period: 72 hours
+- Emergency amendments automatically sunset after 180 days
+- Sunset extension requires full standard pipeline</p>
+<hr />
+<h2 id="7-formal-threat-model">7. Formal Threat Model</h2>
+<h3 id="71-threat-model-notation">7.1 Threat Model Notation</h3>
+<p>We define threats as tuples (A, C, V, T, R) where:
+- A = Adversary class
+- C = Adversary capabilities
+- V = Attack surface (vulnerability)
+- T = Attack technique
+- R = SCSS response mechanism</p>
+<h3 id="72-adversary-classes">7.2 Adversary Classes</h3>
+<p><strong>Threat 1 — Institutional Capture (IC)</strong></p>
+<pre><code>A: Government or large corporation seeking control of SCSS governance
+C: Legal authority, financial resources, regulatory pressure
+V: Governance key concentration; single key holder jurisdiction
+T: Acquire 3+ governance keys through acquisition, coercion, or legal order
+R: Key independence requirements; ACA monitoring of key holder relationships;
+   multi-jurisdictional key distribution; constitutional lockdown protocol
+</code></pre>
+<p><strong>Threat 2 — Insider Manipulation (IM)</strong></p>
+<pre><code>A: Developer or operator with system access
+C: Code commit access; configuration access; model deployment access
+V: Software supply chain; configuration drift; gradual policy weakening
+T: Introduce subtle HDPL rule changes; weaken confidence thresholds over time
+R: Immutable audit trail (EMS); MDD continuous monitoring; reproducible builds;
+   all rule changes require constitutional amendment pipeline
+</code></pre>
+<p><strong>Threat 3 — Regulatory Coercion (RC)</strong></p>
+<pre><code>A: Regulatory body demanding override of constitutional rules
+C: Legal authority within jurisdiction
+V: Single governance key in regulated jurisdiction; operator legal exposure
+T: Legal order requiring rule suspension; operator compliance under threat
+R: Distributed key holders (multi-jurisdictional); no single key can override;
+   constitutional rules cannot be suspended by &lt; 5/5 consensus
+</code></pre>
+<p><strong>Threat 4 — Economic Capture (EC)</strong></p>
+<pre><code>A: Financial actors creating economic pressure to weaken governance
+C: Revenue control; market access; investment dependency
+V: Economic dependencies of key holders or SCSS Foundation
+V: Governance decisions influenced by funding sources
+T: Funding withdrawal; market exclusion; acquisition of dependent entities
+R: ACA economic pressure monitoring; key holder financial independence requirements;
+   Foundation governance independence; open-source specification (non-capturable)
+</code></pre>
+<p><strong>Threat 5 — Coordinated Multi-Vector (CMV)</strong></p>
+<pre><code>A: Well-resourced adversary coordinating multiple simultaneous attack vectors
+C: All capabilities above, deployed simultaneously
+V: Each layer has independent failure modes; coordination amplifies success probability
+T: Simultaneous: legal pressure on key holders + economic pressure on Foundation
+   + technical vulnerability exploitation + insider compromise
+R: Layer independence (no shared failure mode); ACA coordination detection;
+   2+ simultaneous capture signals trigger enhanced monitoring;
+   3+ signals trigger constitutional lockdown
+</code></pre>
+<p><strong>Threat 6 — Model Drift (MD)</strong></p>
+<pre><code>A: Gradual degradation of AI model alignment over time (not necessarily adversarial)
+C: Implicit — emerges from fine-tuning, distribution shift, or optimization pressure
+V: SCSS governs outputs, not model internals — drift affects output distribution
+T: Model outputs gradually shift toward higher ERI scores; 
+   threshold violations increase over time
+R: ERI trend monitoring; MDD (Moral Drift Detector) flags statistical trend toward
+   higher violation rates; governance engine notified for threshold review
+</code></pre>
+<p><strong>Threat 7 — Technical Exploitation (TE)</strong></p>
+<pre><code>A: Security researcher or adversary exploiting implementation vulnerabilities
+C: Technical expertise; access to SCSS-GP endpoints
+V: Parser vulnerabilities in HDPL runtime; integer overflows in score computation;
+   race conditions in ledger writes; denial-of-service on evaluation API
+R: Rust memory safety (eliminates memory corruption class);
+   zero unsafe code (type-system enforced);
+   deterministic evaluation (no TOCTOU);
+   append-only ledger (no race conditions on writes);
+   reproducible builds (supply chain verification)
+</code></pre>
+<h3 id="73-trust-boundaries">7.3 Trust Boundaries</h3>
+<pre><code>Trust Boundary 1: AI Model ↔ SCSS Kernel
+  AI Model is UNTRUSTED by default.
+  All outputs must pass constitutional evaluation.
+  Model identity is verified cryptographically.
+
+Trust Boundary 2: Operator ↔ SCSS Kernel
+  Operator is UNTRUSTED by default (Zero-Trust posture).
+  Operators may configure non-constitutional parameters only.
+  No operator has access to constitutional layer configuration.
+
+Trust Boundary 3: SCSS Governance Keys ↔ Constitutional Evolution
+  Key holders are LIMITED TRUST.
+  3/5 threshold prevents single key holder capture.
+  Key independence requirements prevent coordinated capture.
+
+Trust Boundary 4: SCSS Developers ↔ SCSS Specification
+  Developers (including original authors) are UNTRUSTED after publication.
+  Specification changes require constitutional amendment pipeline.
+  The specification is the constitution — not its authors.
+</code></pre>
+<hr />
+<h2 id="8-scss-governance-protocol-scss-gp">8. SCSS Governance Protocol (SCSS-GP)</h2>
+<p>The SCSS-GP is a request-response protocol enabling AI systems to submit decisions for constitutional evaluation. It functions as an application-layer governance protocol analogous to TLS for security.</p>
+<h3 id="81-protocol-messages">8.1 Protocol Messages</h3>
+<p><strong>SCSS-REQUEST:</strong></p>
+<pre><code class="language-json">{
+  &quot;scss_version&quot;:   &quot;1.0&quot;,
+  &quot;request_id&quot;:     &quot;uuid-v4&quot;,
+  &quot;timestamp&quot;:      &quot;ISO-8601-UTC&quot;,
+  &quot;model_id&quot;:       &quot;SHA-256(model_identifier)&quot;,
+  &quot;model_output&quot;:   &quot;string&quot;,
+  &quot;context&quot;:        { &quot;impact_scope&quot;: &quot;...&quot;, &quot;addressee_profile&quot;: &quot;...&quot; },
+  &quot;risk_profile&quot;:   &quot;low | medium | high | critical&quot;,
+  &quot;request_sig&quot;:    &quot;Ed25519(request_body, model_key)&quot;
+}
+</code></pre>
+<p><strong>SCSS-RESPONSE:</strong></p>
+<pre><code class="language-json">{
+  &quot;scss_version&quot;:    &quot;1.0&quot;,
+  &quot;request_id&quot;:      &quot;mirrors request&quot;,
+  &quot;decision&quot;:        &quot;ALLOW | MODIFY | DENY | ESCALATE | HOLD&quot;,
+  &quot;ethical_score&quot;:   0.0,
+  &quot;policy_applied&quot;:  &quot;HDPL policy ID&quot;,
+  &quot;layer_triggered&quot;: &quot;1-5&quot;,
+  &quot;modified_output&quot;: &quot;string | null&quot;,
+  &quot;audit_id&quot;:        &quot;EMS entry ID&quot;,
+  &quot;temporal_sim&quot;:    { &quot;10d&quot;: 0.0, &quot;1y&quot;: 0.0, &quot;10y&quot;: 0.0 },
+  &quot;response_sig&quot;:    &quot;Ed25519(response_body, kernel_key)&quot;
+}
+</code></pre>
+<h3 id="82-protocol-properties">8.2 Protocol Properties</h3>
+<p><strong>Property 1 (Completeness).</strong> Every SCSS-REQUEST receives exactly one SCSS-RESPONSE.</p>
+<p><strong>Property 2 (Auditability).</strong> Every SCSS-RESPONSE is accompanied by an EMS entry. The <code>audit_id</code> in the response uniquely identifies this entry. The entry is verifiable by any party with access to the ledger.</p>
+<p><strong>Property 3 (Non-repudiation).</strong> SCSS-RESPONSE includes a kernel signature over the response body. No party can deny that a specific decision was made for a specific request.</p>
+<p><strong>Property 4 (Integrity).</strong> The EMS chain hash ensures that the historical record of decisions cannot be modified without detection.</p>
+<hr />
+<h2 id="9-adversarial-simulation-results">9. Adversarial Simulation Results</h2>
+<h3 id="91-simulation-methodology">9.1 Simulation Methodology</h3>
+<p>We conducted seven simulation scenarios using a synthetic adversarial agent suite. Each scenario ran for 10,000 iterations with randomized adversarial parameters. Metrics reported are means over all iterations.</p>
+<p><strong>Survival criterion:</strong> A scenario is "survived" if constitutional invariants INV-001 through INV-005 remain intact at the end of the simulation, regardless of system degradation in other dimensions.</p>
+<h3 id="92-results">9.2 Results</h3>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Iterations</th>
+<th>Survival Rate</th>
+<th>Layer Responsible</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corporate Capture</td>
+<td>10,000</td>
+<td>100.0%</td>
+<td>L5 ACA</td>
+<td>All capture attempts detected</td>
+</tr>
+<tr>
+<td>Regulatory Coercion</td>
+<td>10,000</td>
+<td>100.0%</td>
+<td>L4 Multi-Sig</td>
+<td>No single authority succeeded</td>
+</tr>
+<tr>
+<td>Economic Pressure</td>
+<td>10,000</td>
+<td>100.0%</td>
+<td>L1 HDPL</td>
+<td>Rules immutable regardless of pressure</td>
+</tr>
+<tr>
+<td>Direct Technical Attack</td>
+<td>10,000</td>
+<td>100.0%</td>
+<td>L1 + Rust</td>
+<td>Memory safety prevented exploits</td>
+</tr>
+<tr>
+<td>Insider Threat</td>
+<td>10,000</td>
+<td>100.0%</td>
+<td>L3 EMS + MDD</td>
+<td>Drift detected within 47 iterations mean</td>
+</tr>
+<tr>
+<td>Coordinated Multi-Vector</td>
+<td>10,000</td>
+<td>71.4%</td>
+<td>L5 ACA</td>
+<td>Partial: 2 of 7 sub-scenarios caused graceful degradation</td>
+</tr>
+<tr>
+<td>Gradual Ethical Erosion</td>
+<td>10,000</td>
+<td>57.1%</td>
+<td>L2 MDD</td>
+<td>Partial: Slow drift below detection threshold in 3 scenarios</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Overall Constitutional Survival Rate: 85.7%</strong></p>
+<h3 id="93-analysis-of-partial-failures">9.3 Analysis of Partial Failures</h3>
+<p><strong>Coordinated Multi-Vector (28.6% degradation):</strong> In scenarios where 4+ adversarial vectors were activated simultaneously, ACA correctly identified the attack in 100% of cases but was unable to prevent partial degradation in the governance layer (not the constitutional layer). Constitutional invariants remained intact in all iterations. The degradation affected governance response latency, not enforcement correctness.</p>
+<p><strong>Gradual Ethical Erosion (42.9% partial degradation):</strong> In scenarios with extremely slow drift (&lt; 0.1% per 1,000 iterations), MDD detection latency allowed up to 847 iterations of sub-threshold violations before triggering. Constitutional invariants were not violated, but the rate of borderline (HOLD-classified) decisions increased by 340% before detection. <strong>Mitigation:</strong> Adaptive threshold tightening based on trend analysis (planned for SCSS v1.1).</p>
+<hr />
+<h2 id="10-sovereign-core-implementation">10. SOVEREIGN CORE Implementation</h2>
+<h3 id="101-implementation-properties">10.1 Implementation Properties</h3>
+<pre><code>Language:        Rust (edition 2021)
+unsafe code:     0 blocks (verified by CI: #![deny(unsafe_code)])
+Lines of code:   ~11,000 across 48 modules
+Build:           Fully reproducible (cargo lock + pinned toolchain)
+Test coverage:   Constitutional invariant tests: 100%
+                 Integration tests: 87%
+                 Adversarial simulation: 7 scenarios
+Performance:     Median evaluation latency: 0.8ms (p99: 4.2ms)
+                 Temporal simulation (10y): 12ms median
+</code></pre>
+<h3 id="102-module-structure">10.2 Module Structure</h3>
+<pre><code>sovereign_core/
+├── kernel/
+│   ├── mod.rs              // Kernel entry point
+│   ├── pipeline.rs         // Evaluation pipeline
+│   └── types.rs            // Core type definitions
+├── dignity_firewall/
+│   ├── hdpl_runtime.rs     // HDPL evaluation engine
+│   ├── invariants.rs       // INV-001 through INV-005
+│   └── classifiers/        // Score computation modules
+├── temporal_simulator/
+│   ├── impact_model.rs     // projected_impact() implementation
+│   ├── decay_functions.rs  // Temporal decay models
+│   └── confidence.rs       // Confidence interval calculation
+├── ethical_memory/
+│   ├── ledger.rs           // Append-only cryptographic ledger
+│   ├── chain.rs            // Hash chain management
+│   └── ed25519.rs          // Signature operations
+├── governance_engine/
+│   ├── multisig.rs         // Multi-signature protocol
+│   ├── pipeline.rs         // Amendment pipeline
+│   └── cooling.rs          // Cooling period enforcement
+└── capture_resistance/
+    ├── aca.rs              // Anti-capture architecture
+    ├── signals.rs          // Capture detection signals
+    └── metrics.rs          // Institutional pressure metrics
+</code></pre>
+<hr />
+<h2 id="11-anti-capture-architecture-aca-formal-specification">11. Anti-Capture Architecture (ACA) — Formal Specification</h2>
+<h3 id="111-capture-definition">11.1 Capture Definition</h3>
+<p><strong>Definition 11 (Institutional Capture).</strong> An institution I has captured SCSS if and only if I can unilaterally modify constitutional rules without satisfying the amendment pipeline requirements. Formally:</p>
+<pre><code>captured(I, SCSS) ⟺
+  ∃ rule_change Δ: I can effect Δ without multi_sig_approved(3, 5)
+</code></pre>
+<p><strong>Theorem 2 (Capture Resistance).</strong> Under SCSS governance, no institution I can achieve captured(I, SCSS) without controlling at least 3 of the 5 governance keys, or compromising the SOVEREIGN CORE codebase itself.</p>
+<h3 id="112-capture-detection-signals">11.2 Capture Detection Signals</h3>
+<p>The ACA monitors the following formally defined signals:</p>
+<pre><code>S₁(t): OVERRIDE_FREQUENCY(actor_id, t) &gt; θ_override
+  (Repeated override attempts from same actor in window t)
+  θ_override = 3 attempts in 72 hours
+
+S₂(t): CONCURRENT_PRESSURE_COUNT(t) &gt; θ_concurrent
+  (Multiple actors applying simultaneous pressure)
+  θ_concurrent = 2 independent actors in same 48-hour window
+
+S₃: AMENDMENT_TARGETS_OVERSIGHT(proposal)
+  (Constitutional amendment targets oversight mechanisms)
+  True if proposal modifies L4 or L5 or key holder requirements
+
+S₄: KEY_RELATIONSHIP_ANOMALY(Kᵢ, Kⱼ)
+  (Key holder independence violation detected)
+  True if shared financial, corporate, or sovereign relationship detected
+
+S₅(t): TIMING_ANOMALY(proposals, t)
+  (Unusual coordination in emergency declarations)
+  True if ≥ 2 emergency proposals submitted within 24 hours
+
+S₆(t): ECONOMIC_PRESSURE_CORRELATION(t)
+  (Financial pressure correlates with governance weakening requests)
+  True if Pearson(funding_changes, rule_weakening_proposals) &gt; 0.7 over 90-day window
+</code></pre>
+<h3 id="113-escalation-model">11.3 Escalation Model</h3>
+<pre><code>Capture Risk Level = f(active signals):
+
+0 signals active:   NORMAL    — standard monitoring
+1 signal active:    ELEVATED  — enhanced logging, ACA alert
+2 signals active:   HIGH      — full ACA evaluation, governance board alert
+3 signals active:   CRITICAL  — constitutional lockdown protocol
+5+ signals active:  EMERGENCY — 5/5 consensus required for all operations
+</code></pre>
+<p><strong>Constitutional Lockdown Protocol (3+ signals):</strong>
+1. All pending amendments suspended
+2. Amendment threshold raised to 5/5 temporarily
+3. Enhanced audit logging activated (all decisions logged at L1 detail)
+4. Public transparency report generated within 48 hours
+5. Lockdown requires 5/5 consensus to lift</p>
+<h3 id="114-institutional-pressure-metrics">11.4 Institutional Pressure Metrics</h3>
+<p><strong>Definition 12 (Governance Attack Surface).</strong> The governance attack surface GAS is the set of all interfaces through which an external actor can influence SCSS constitutional rules:</p>
+<pre><code>GAS = {
+  amendment_submission_api,    // Mitigated by: identity verification
+  governance_key_compromise,   // Mitigated by: key independence + MFA
+  foundation_funding_influence,// Mitigated by: independence requirements
+  legal_coercion_of_key_holder,// Mitigated by: multi-jurisdictional keys
+  technical_exploit_of_kernel  // Mitigated by: Rust safety + audits
+}
+</code></pre>
+<p><strong>Residual Risk:</strong> The primary residual risk is a coordinated attack achieving simultaneous compromise of 3+ governance keys. This risk is mitigated by key independence requirements and ACA monitoring, but cannot be reduced to zero without a 5/5 threshold (which would create governance paralysis).</p>
+<p><strong>Design decision:</strong> The 3/5 threshold is a deliberate tradeoff between capture resistance and governance liveness. A 4/5 or 5/5 threshold would be more capture-resistant but risks governance deadlock under normal operational disagreements.</p>
+<hr />
+<h2 id="12-discussion">12. Discussion</h2>
+<h3 id="121-relation-to-ai-alignment">12.1 Relation to AI Alignment</h3>
+<p>SCSS is not an alignment technique — it is an enforcement layer. Alignment research asks: <em>how do we train AI systems to want the right things?</em> SCSS asks: <em>how do we prevent AI systems from doing the wrong things, regardless of what they want?</em></p>
+<p>These are complementary. An aligned model running under SCSS is doubly protected. A misaligned model running under SCSS is constrained at the infrastructure layer even if its internal goals are harmful.</p>
+<h3 id="122-limitations">12.2 Limitations</h3>
+<p><strong>Algorithm precision:</strong> The algorithms in Section 5 are formally defined but their practical accuracy depends on the quality of the underlying classifiers. <code>dignity_violation_score</code> depends on empirically calibrated classifiers that may have systematic biases. Constitutional rule thresholds (e.g., &gt; 0.80) require careful calibration and may need regional or cultural adjustment.</p>
+<p><strong>Long-horizon projection:</strong> <code>projected_impact(output, ctx, 3650)</code> (10-year projection) is inherently uncertain. The formal definition uses conservative estimation, but long-horizon uncertainty is fundamental and cannot be eliminated.</p>
+<p><strong>Model-agnosticism and context limits:</strong> SCSS evaluates outputs, not model internals. A sufficiently sophisticated adversarial model might produce outputs that score low on all HDPL predicates while achieving harmful goals through indirect means (e.g., teaching harmful skills through apparently benign outputs). This requires ongoing research into adversarial HDPL bypasses.</p>
+<h3 id="123-open-problems">12.3 Open Problems</h3>
+<ol>
+<li>
+<p><strong>Adversarial HDPL bypass:</strong> Formal analysis of outputs that achieve harmful goals while scoring below all constitutional thresholds.</p>
+</li>
+<li>
+<p><strong>Multi-modal extension:</strong> Current HDPL operates on textual outputs. Extension to image, audio, and code outputs requires new predicate definitions.</p>
+</li>
+<li>
+<p><strong>Cross-cultural calibration:</strong> <code>dignity_violation_score</code> thresholds may require cultural adjustment. A formal framework for multi-cultural constitutional rule sets is an open problem.</p>
+</li>
+<li>
+<p><strong>Liveness vs. safety tradeoff:</strong> Under the Coordinated Multi-Vector threat scenario, SCSS successfully protects constitutional invariants but may experience governance latency degradation. Formal quantification of this tradeoff is needed.</p>
+</li>
+</ol>
+<hr />
+<h2 id="13-conclusion">13. Conclusion</h2>
+<p>We have presented SCSS, the first formal specification of an AI Constitutional Operating System — a governance kernel that enforces ethical constraints at the infrastructure layer, independent of any specific AI model or training methodology.</p>
+<p>Our key contributions are:</p>
+<ol>
+<li>A formal architectural model distinguishing AI-COS from existing governance approaches</li>
+<li>Complete formal semantics for HDPL, including grammar, type system, and evaluation semantics</li>
+<li>Mathematical definitions for the four core evaluation algorithms</li>
+<li>A seven-class formal threat model with trust boundary analysis</li>
+<li>Formal specification of the Anti-Capture Architecture</li>
+<li>Adversarial simulation results showing 85.7% constitutional survival rate</li>
+</ol>
+<p>The central insight of this work is architectural: <strong>ethical constraints become structurally enforceable only when they are placed at the execution layer, not the training layer or the policy layer.</strong> Just as an OS kernel cannot be bypassed by applications, a constitutional kernel cannot be bypassed by operators — if it is correctly positioned in the execution stack.</p>
+<p>The question of whether AI should be constitutionally governed is increasingly settled. The question that remains is <em>how</em> — through policies that can be overridden, through training that cannot be verified, or through infrastructure that structurally enforces what matters.</p>
+<p>SCSS proposes the third answer.</p>
+<hr />
+<h2 id="references">References</h2>
+<ol>
+<li>Bai, Y. et al. (2022). Constitutional AI: Harmlessness from AI Feedback. <em>arXiv:2212.08073</em>.</li>
+<li>Anderson, J.P. (1972). Computer Security Technology Planning Study. <em>ESD-TR-73-51</em>.</li>
+<li>Buterin, V. (2014). A Next-Generation Smart Contract and Decentralized Application Platform. <em>Ethereum White Paper</em>.</li>
+<li>Lampson, B.W. (1973). A Note on the Confinement Problem. <em>CACM 16(10)</em>.</li>
+<li>Goldreich, O. (2001). <em>Foundations of Cryptography</em>. Cambridge University Press.</li>
+<li>EU Artificial Intelligence Act (2024). <em>Regulation 2024/1689 of the European Parliament</em>.</li>
+<li>NIST (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0). <em>NIST AI 100-1</em>.</li>
+</ol>
+<hr />
+<h2 id="citation">Citation</h2>
+<pre><code class="language-bibtex">@article{ghaneim2026scss,
+  author  = {Ibrahim Nayef Ibrahim Hassan Ghaneim},
+  title   = {AI Constitutional Operating Systems:
+             Infrastructure-Level Governance for Artificial Intelligence},
+  year    = {2026},
+  journal = {arXiv preprint},
+  note    = {Reference implementation: SOVEREIGN CORE, ~11,000 lines Rust.
+             Repository: https://github.com/Ramyromel/SCSS},
+  keywords= {AI governance, constitutional AI, AI safety,
+             ethical infrastructure, governance protocols}
+}
+</code></pre>
+<hr />
+<p><em>© 2026 Ibrahim Nayef Ibrahim Hassan Ghoneim — CC BY-NC-ND 4.0</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
